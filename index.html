@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Kamil & Hina Khan Engagement</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+font-family:'Playfair Display', serif;
+background:black;
+color:white;
+overflow-x:hidden;
+scroll-snap-type:y mandatory;
+}
+
+/* Snap Sections */
+section{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+position:relative;
+padding:40px;
+scroll-snap-align:start;
+}
+
+/* Intro */
+#intro{
+position:fixed;
+width:100%;
+height:100vh;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:9999;
+}
+
+#intro h2{
+font-family:'Great Vibes', cursive;
+font-size:60px;
+color:#d4af37;
+animation:glow 2s infinite alternate;
+}
+
+.enter-btn{
+margin-top:20px;
+padding:12px 40px;
+border:2px solid #d4af37;
+color:#d4af37;
+cursor:pointer;
+transition:0.4s;
+}
+
+.enter-btn:hover{
+background:#d4af37;
+color:black;
+}
+
+/* Glow Animation */
+@keyframes glow{
+from{text-shadow:0 0 10px #d4af37;}
+to{text-shadow:0 0 30px #ffd700;}
+}
+
+/* Backgrounds */
+.hero{
+background:url('https://images.unsplash.com/photo-1519741497674-611481863552') no-repeat center center/cover;
+}
+
+.gallery{
+background:url('https://images.unsplash.com/photo-1507504031003-b417219a0fde') no-repeat center center/cover;
+}
+
+.location{
+background:#111;
+}
+
+.overlay{
+background:rgba(0,0,0,0.65);
+position:absolute;
+width:100%;
+height:100%;
+top:0;left:0;
+}
+
+.content{position:relative;z-index:2;}
+
+h1{
+font-family:'Great Vibes', cursive;
+font-size:70px;
+color:#d4af37;
+}
+
+.subtitle{font-size:26px;margin-top:10px;letter-spacing:4px;}
+.date{margin-top:20px;font-size:22px;}
+.venue{margin-top:10px;font-size:18px;color:#ddd;}
+.quote{margin-top:20px;font-style:italic;color:#ffd700;}
+
+.countdown{margin-top:25px;font-size:20px;}
+
+.btn{
+margin-top:25px;
+padding:12px 35px;
+border:2px solid #d4af37;
+color:#d4af37;
+text-decoration:none;
+display:inline-block;
+transition:0.4s;
+backdrop-filter:blur(10px);
+}
+
+.btn:hover{
+background:#d4af37;
+color:black;
+}
+
+/* Glass RSVP Card */
+.rsvp-card{
+margin-top:30px;
+padding:30px;
+border-radius:20px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(20px);
+box-shadow:0 0 30px rgba(212,175,55,0.4);
+}
+
+/* Fireworks Canvas */
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+z-index:1000;
+}
+
+@media(max-width:768px){
+h1{font-size:45px;}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<!-- Intro -->
+<div id="intro">
+<h2>You're Invited</h2>
+<div class="enter-btn" onclick="enterSite()">Tap to Enter</div>
+</div>
+
+<audio id="bgMusic" loop>
+<source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Hero -->
+<section class="hero">
+<div class="overlay"></div>
+<div class="content">
+<h1>Muhammad Kamil <br>&<br> Hina Khan</h1>
+<div class="subtitle">Engagement Ceremony</div>
+<div class="date">4 • APRIL • 2026</div>
+<div class="venue">The Moment Ballroom</div>
+<div class="quote">“A promise today, a lifetime forever.”</div>
+<div class="countdown" id="countdown"></div>
+</div>
+</section>
+
+<!-- Gallery -->
+<section class="gallery">
+<div class="overlay"></div>
+<div class="content">
+<h1>Our Celebration</h1>
+<div class="quote">We begin our forever.</div>
+</div>
+</section>
+
+<!-- Location + RSVP -->
+<section class="location">
+<div class="content">
+<h1>Join Us</h1>
+
+<div class="rsvp-card">
+<a href="https://share.google/8e1uP17fG9smDe5zU" target="_blank" class="btn">
+Open Location
+</a>
+<br><br>
+<a href="https://wa.me/923482987242?text=I%20will%20attend%20the%20engagement%20InshaAllah" 
+target="_blank" class="btn">
+Confirm via WhatsApp
+</a>
+</div>
+
+</div>
+</section>
+
+<script>
+// Enter Site
+function enterSite(){
+document.getElementById("intro").style.display="none";
+document.getElementById("bgMusic").play();
+launchFireworks();
+}
+
+// Countdown
+const eventDate=new Date("April 4, 2026 00:00:00").getTime();
+setInterval(()=>{
+const now=new Date().getTime();
+const distance=eventDate-now;
+const days=Math.floor(distance/(1000*60*60*24));
+const hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+document.getElementById("countdown").innerHTML=
+days+" Days | "+hours+" Hours Remaining";
+},1000);
+
+// Simple Fireworks
+function launchFireworks(){
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+for(let i=0;i<100;i++){
+ctx.fillStyle="gold";
+ctx.beginPath();
+ctx.arc(Math.random()*canvas.width,Math.random()*canvas.height,2,0,Math.PI*2);
+ctx.fill();
+}
+setTimeout(()=>ctx.clearRect(0,0,canvas.width,canvas.height),2000);
+}
+</script>
+
+</body>
+</html>
